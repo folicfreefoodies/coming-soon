@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folic Free Foodies | Opening 24 December</title>
+<meta name="description" content="A free UK guide to food made without added folic acid. Opening 24 December.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#28533d">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Fraunces"; src: url(assets/fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url(assets/nunito-sans.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+:root { --green: #28533d; --green-deep: #1d3e2d; --berry: #8d3448; --cream: #fbf8f0; --butter: #f7d96b; --ink: #22302a; --muted: #55625b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh; font-family: "Nunito Sans", system-ui, sans-serif; color: var(--ink); background: var(--cream);
+  background-image: radial-gradient(rgb(40 83 61 / 7%) 1.5px, transparent 1.6px); background-size: 18px 18px;
+  display: flex; flex-direction: column; overflow-x: hidden;
+}
+main { flex: 1; width: min(640px, 100%); margin: 0 auto; padding: 1.5rem 1.25rem 2rem; text-align: center; position: relative; z-index: 2; }
+.logo { width: min(300px, 72vw); height: auto; display: block; margin: 0.5rem auto 0; animation: drop 0.8s cubic-bezier(.2,1.5,.4,1) both; }
+.sticker {
+  display: inline-block; margin: 1.2rem 0 0; padding: 0.5rem 1.1rem 0.55rem; border-radius: 14px; rotate: -3deg;
+  background: var(--berry); color: #fff; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.03em; text-transform: uppercase;
+  box-shadow: 0 5px 0 rgb(0 0 0 / 20%); animation: pop 0.6s 0.35s cubic-bezier(.2,1.6,.4,1) both;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 900; font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--green-deep); font-size: clamp(2.3rem, 10vw, 3.6rem); line-height: 1.02; letter-spacing: -0.02em; margin: 1.1rem 0 0;
+}
+h1 em { font-style: italic; color: var(--berry); }
+.lead { font-size: 1.12rem; line-height: 1.55; margin: 1rem auto 0; max-width: 34ch; }
+.lead strong { color: var(--berry); }
+.count { display: flex; justify-content: center; gap: 0.6rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.count li { background: var(--green); color: var(--butter); border-radius: 16px; min-width: 76px; padding: 0.6rem 0.4rem 0.5rem; box-shadow: 0 5px 0 var(--green-deep); }
+.count li:nth-child(odd) { rotate: -2deg; } .count li:nth-child(even) { rotate: 2deg; }
+.count b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.count span { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; }
+.follow { margin: 2rem 0 0; font-weight: 800; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0.7rem 0 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 52px; padding: 0 1.4rem; border-radius: 999px;
+  font-weight: 900; font-size: 1.05rem; text-decoration: none; border: 3px solid var(--green-deep); transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn svg { width: 20px; height: 20px; fill: currentColor; }
+.btn-fb { background: var(--green); color: #fff; box-shadow: 0 5px 0 var(--green-deep); }
+.btn-tt { background: var(--butter); color: var(--green-deep); box-shadow: 0 5px 0 var(--green-deep); }
+.btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--green-deep); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+.biz { margin: 2rem auto 0; max-width: 34ch; background: #fff; border: 2px dashed var(--berry); border-radius: 18px; padding: 1rem 1.1rem; rotate: 1deg; }
+.biz p { margin: 0; }
+.biz a { color: var(--berry); font-weight: 800; word-break: break-word; }
+footer { position: relative; z-index: 2; background: var(--green-deep); color: #e8efe9; text-align: center; padding: 1.2rem 1rem; font-size: 0.9rem; }
+footer p { margin: 0.2rem 0; }
+footer em { color: var(--butter); font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; }
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+@keyframes drop { from { transform: translateY(-30px) scale(0.9); opacity: 0; } }
+@keyframes pop { from { scale: 0.2; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .logo, .sticker { animation: none; } .snow { display: none; } }
+</style>
+</head>
+<body>
+<canvas class="snow" aria-hidden="true"></canvas>
+<main>
+  <img class="logo" src="assets/logo-800.webp" width="800" height="773" alt="Folic Free Foodies: Your food, your choice">
+  <p class="sticker">Opening 24 December</p>
+  <h1>Know what&rsquo;s on your plate. <em>Enjoy every bite.</em></h1>
+  <p class="lead">Since 13 December, folic acid has been added to all non-wholemeal wheat flour in the UK. Nobody asked us. <strong>Folic Free Foodies</strong> is a free guide to food made without it, every listing checked by a real human.</p>
+
+  <ul class="count" aria-label="Time until we open" id="count">
+    <li><b id="d">-</b><span>days</span></li>
+    <li><b id="h">-</b><span>hours</span></li>
+    <li><b id="m">-</b><span>mins</span></li>
+  </ul>
+
+  <p class="follow">Follow along while we get ready:</p>
+  <div class="btns">
+    <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61597490466118" rel="noopener" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22h3.3z"/></svg>Facebook</a>
+    <a class="btn btn-tt" href="https://www.tiktok.com/@folicfreefoodies" rel="noopener" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg>TikTok</a>
+  </div>
+
+  <div class="biz">
+    <p>Make or sell food without added folic acid? We&rsquo;d love to hear from you: <a href="mailto:hello@folicfreefoodies.co.uk">hello@folicfreefoodies.co.uk</a></p>
+  </div>
+</main>
+<footer>
+  <p><em>Your food, your choice.</em></p>
+  <p>A free, independent project run by Yasmina.</p>
+</footer>
+<script>
+// Countdown to opening: midnight UK time, Thursday 24 December 2026
+(function () {
+  var open = Date.UTC(2026, 11, 24, 0, 0, 0), el = document.getElementById("count");
+  function tick() {
+    var left = open - Date.now();
+    if (left <= 0) { el.outerHTML = '<p class="sticker" style="rotate:2deg;background:#28533d">We’re opening today!</p>'; return; }
+    var mins = Math.floor(left / 60000);
+    document.getElementById("d").textContent = Math.floor(mins / 1440);
+    document.getElementById("h").textContent = Math.floor(mins / 60) % 24;
+    document.getElementById("m").textContent = mins % 60;
+    setTimeout(tick, 15000);
+  }
+  tick();
+})();
+// Gentle snow
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.querySelector(".snow"), x = c.getContext("2d"), flakes = [], w, h;
+  function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 60; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 3, s: 0.3 + Math.random() * 0.8, d: Math.random() * 6 });
+  (function draw() {
+    x.clearRect(0, 0, w, h); x.fillStyle = "rgba(210,215,210,0.75)";
+    flakes.forEach(function (f) {
+      f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
