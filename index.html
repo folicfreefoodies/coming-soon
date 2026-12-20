@@ -56,6 +56,11 @@ h1 em { font-style: italic; color: var(--berry); }
 footer { position: relative; z-index: 2; background: var(--green-deep); color: #e8efe9; text-align: center; padding: 1.2rem 1rem; font-size: 0.9rem; }
 footer p { margin: 0.2rem 0; }
 footer em { color: var(--butter); font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; }
+.club { position: relative; margin: 2rem auto 0; max-width: 30rem; background: var(--berry); color: #fff; border-radius: 22px; padding: 1.4rem 1.2rem 1.3rem; background-image: radial-gradient(rgb(255 255 255 / 9%) 1.5px, transparent 1.6px); background-size: 16px 16px; box-shadow: 0 6px 0 rgb(0 0 0 / 18%); rotate: -1deg; }
+.club h2 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.25; }
+.club .w { display: inline-block; padding: 0.08em 0.38em 0.14em; border-radius: 12px; box-shadow: 0 4px 0 rgb(0 0 0 / 22%); }
+.club .w1 { background: var(--butter); color: var(--berry); rotate: -3deg; } .club .w2 { background: var(--green); color: var(--butter); rotate: 2deg; }
+.club p { margin: 0.9rem auto 0; max-width: 32ch; font-weight: 800; color: #fbeef0; line-height: 1.45; }
 .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 @keyframes drop { from { transform: translateY(-30px) scale(0.9); opacity: 0; } }
 @keyframes pop { from { scale: 0.2; opacity: 0; } }
@@ -75,6 +80,11 @@ footer em { color: var(--butter); font-family: "Fraunces", Georgia, serif; font-
     <li><b id="h">-</b><span>hours</span></li>
     <li><b id="m">-</b><span>mins</span></li>
   </ul>
+
+  <div class="club">
+    <h2><span class="w w1">Be first.</span> <span class="w w2">Get the badge!</span></h2>
+    <p>The community opens with the directory on 24 December. Join by 31 January and you&rsquo;re a Founding Foodie for good 🍞</p>
+  </div>
 
   <p class="follow">Follow along while we get ready:</p>
   <div class="btns">
